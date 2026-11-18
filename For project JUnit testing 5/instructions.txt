@@ -1,0 +1,256 @@
+Objective
+Learn how to develop and execute unit tests using JUnit 5 to verify the correctness of a Java application. Students will practice testing normal operations, boundary conditions, invalid inputs, and exception handling.
+
+Description
+You are given a Java class named StudentGradeManager.java that manages student grades. The class provides functionality to:
+
+Add student grades.
+
+Calculate the average grade.
+
+Determine the letter grade.
+
+Identify the highest and lowest grades.
+
+Determine whether a student has passed or failed.
+
+Your task is to create a comprehensive set of JUnit 5 test cases to verify that each method behaves correctly under different conditions.
+
+ 
+
+Provided Java Class: StudentGradeManager.java
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class StudentGradeManager {
+
+    private List<Integer> grades = new ArrayList<>();
+
+    // Add a grade between 0 and 100
+    public void addGrade(int grade) {
+        if (grade < 0 || grade > 100) {
+            throw new IllegalArgumentException(
+                "Grade must be between 0 and 100"
+            );
+        }
+        grades.add(grade);
+    }
+
+    // Calculate the average grade
+    public double calculateAverage() {
+        if (grades.isEmpty()) {
+            throw new IllegalStateException(
+                "No grades available"
+            );
+        }
+
+        int sum = 0;
+        for (int grade : grades) {
+            sum += grade;
+        }
+
+        return (double) sum / grades.size();
+    }
+
+    // Determine letter grade
+    public String getLetterGrade(double average) {
+        if (average < 0 || average > 100) {
+            throw new IllegalArgumentException(
+                "Invalid average"
+            );
+        }
+
+        if (average >= 90) return "A";
+        if (average >= 80) return "B";
+        if (average >= 70) return "C";
+        if (average >= 60) return "D";
+        return "F";
+    }
+
+    // Find highest grade
+    public int getHighestGrade() {
+        if (grades.isEmpty()) {
+            throw new IllegalStateException(
+                "No grades available"
+            );
+        }
+
+        int highest = grades.get(0);
+
+        for (int grade : grades) {
+            if (grade > highest) {
+                highest = grade;
+            }
+        }
+
+        return highest;
+    }
+
+    // Find lowest grade
+    public int getLowestGrade() {
+        if (grades.isEmpty()) {
+            throw new IllegalStateException(
+                "No grades available"
+            );
+        }
+
+        int lowest = grades.get(0);
+
+        for (int grade : grades) {
+            if (grade < lowest) {
+                lowest = grade;
+            }
+        }
+
+        return lowest;
+    }
+
+    // Determine whether the student passed
+    public boolean isPassed() {
+        return calculateAverage() >= 60;
+    }
+
+    // Return total number of grades
+    public int getGradeCount() {
+        return grades.size();
+    }
+}
+Tasks
+Task 1: Basic Unit Testing (6 Points)
+Create a JUnit 5 test class named StudentGradeManagerTest.java.
+
+Write at least one test case for each of the following methods:
+
+Method
+
+Test requirement
+
+addGrade()
+
+Verify that a valid grade is added successfully.
+
+calculateAverage()
+
+Verify that the average of multiple grades is correct.
+
+getLetterGrade()
+
+Verify that an appropriate letter grade is returned.
+
+getHighestGrade()
+
+Verify that the highest grade is identified correctly.
+
+getLowestGrade()
+
+Verify that the lowest grade is identified correctly.
+
+isPassed()
+
+Verify that the method correctly identifies a passing student.
+
+Task 2: Boundary Value Testing (5 Points)
+Write JUnit test cases to verify the behavior of the system at boundary values.
+
+For example, consider the following inputs:
+
+Test scenario
+
+Input
+
+Expected result
+
+Minimum valid grade
+
+0
+
+Accepted
+
+Maximum valid grade
+
+100
+
+Accepted
+
+Passing boundary
+
+60
+
+Passed
+
+Just below passing
+
+59
+
+Failed
+
+Grade A boundary
+
+90
+
+A
+
+Grade B boundary
+
+80
+
+B
+
+Grade C boundary
+
+70
+
+C
+
+Students should write at least five boundary-value test cases.
+
+Task 3: Exception Testing (4 Points)
+Write JUnit tests to verify that appropriate exceptions are thrown when invalid operations are performed.
+
+Test the following conditions:
+
+Adding a negative grade, such as -10.
+
+Adding a grade greater than 100, such as 110.
+
+Calculating the average when no grades have been added.
+
+Retrieving the highest grade when the grade list is empty.
+
+Use JUnit 5's assertThrows() method to verify exception handling.
+
+Task 4: Testing Multiple Operations (3 Points)
+Write a test case that performs the following operations in sequence:
+
+Create a new StudentGradeManager object.
+
+Add the grades 85, 90, 75, and 95.
+
+Verify that the total number of grades is 4.
+
+Verify that the average grade is 86.25.
+
+Verify that the highest grade is 95.
+
+Verify that the lowest grade is 75.
+
+Verify that the student has passed.
+
+Use appropriate JUnit assertions to verify each result.
+
+Task 5: Test Execution and Reporting (2 Points)
+Execute all JUnit tests and submit a brief test report containing the following information:
+
+Total number of test cases executed.
+
+Number of passed and failed test cases.
+
+Screenshots of the JUnit test execution results.
+
+A brief explanation of any failures encountered.
+
+Expected Outcome
+After completing this assignment, students should be able to write and execute JUnit 5 tests using assertions such as assertEquals(), assertTrue(), assertFalse(), and assertThrows().
+
+They should also understand how to test boundary conditions, handle exceptions, and verify multiple operations within a single test.

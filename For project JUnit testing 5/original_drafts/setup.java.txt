@@ -1,0 +1,14 @@
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import static org.junit.jupiter.api.Assertions.*;
+
+class StudentGradeManagerTest {
+
+    private StudentGradeManager manager;
+
+    @BeforeEach
+    void setUp() {
+        manager = new StudentGradeManager();
+    }
+}
